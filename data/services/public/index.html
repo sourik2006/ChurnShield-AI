@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta
+    name="description"
+    content="ChurnShield AI — Customer Retention Intelligence Platform"
+  />
+
+  <title>ChurnShield AI — Customer Retention Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+
+  <!-- =====================================================
+       CHURNSHIELD AUTHENTICATION GATE
+  ====================================================== -->
+
+  <section
+    class="login-screen"
+    id="loginScreen"
+    aria-label="ChurnShield sign in"
+  >
+    <div class="login-bg-orb login-bg-orb-one"></div>
+    <div class="login-bg-orb login-bg-orb-two"></div>
+
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-brand-mark">◆</div>
+        <div>
+          <div class="login-brand-name">ChurnShield</div>
+          <div class="login-brand-subtitle">
+            AI RETENTION INTELLIGENCE
+          </div>
+        </div>
+      </div>
+
+      <div class="login-eyebrow">
+        SECURE CUSTOMER SUCCESS WORKSPACE
+      </div>
+
+      <h1>Welcome back.</h1>
+
+      <p class="login-copy">
+        Sign in with your organization's Google Workspace,
+        or use the demo workspace for judging and testing.
+      </p>
+
+      <button
+        type="button"
+        class="google-login-button"
+        id="googleLoginButton"
+      >
+        <span class="google-logo" aria-hidden="true">G</span>
+        <span>Continue with Google Workspace</span>
+      </button>
+
+      <div class="login-divider">
+        <span>OR</span>
+      </div>
+
+      <button
+        type="button"
+        class="demo-login-button"
+        id="demoLoginButton"
+      >
+        <span>Enter Demo Workspace</span>
+        <span aria-hidden="true">→</span>
+      </button>
+
+      <div
+        class="login-error"
+        id="loginError"
+        role="alert"
+        aria-live="polite"
+      ></div>
+
+      <div class="login-demo-hint">
+        <strong>For judges without organization email</strong>
+        <span>
+          Demo Login opens the full ChurnShield experience
+          without requiring a Google Workspace account.
+        </span>
+      </div>
+
+      <div class="login-security">
+        <span class="status-dot online"></span>
+        <span>Google identity is verified server-side</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       APP SHELL
+  ====================================================== -->
+
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+        <div class="brand-mark">
+          <span class="brand-shield">◆</span>
+        </div>
+
+        <div>
+          <div class="brand-name">ChurnShield</div>
+          <div class="brand-subtitle">AI RETENTION INTELLIGENCE</div>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+
+        <button
+          class="nav-item active"
+          data-page="dashboard"
+        >
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </button>
+
+        <button
+          class="nav-item"
+          data-page="customers"
+        >
+          <span class="nav-icon">◉</span>
+          <span>Customers</span>
+        </button>
+
+        <button
+          class="nav-item"
+          data-page="priority"
+        >
+          <span class="nav-icon">⚡</span>
+          <span>Priority Actions</span>
+        </button>
+
+        <button
+          class="nav-item"
+          data-page="insights"
+        >
+          <span class="nav-icon">◫</span>
+          <span>Insights</span>
+        </button>
+
+        <button
+          class="nav-item"
+          data-page="copilot"
+        >
+          <span class="nav-icon">✦</span>
+          <span>AI Copilot</span>
+        </button>
+
+        <button
+          class="nav-item"
+          data-page="interventions"
+        >
+          <span class="nav-icon">✓</span>
+          <span>Interventions</span>
+        </button>
+
+        <button class="nav-item" data-page="settings">
+          <span class="nav-icon">Settings</span>
+          <span>Settings</span>
+        </button>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <div class="demo-card">
+          <div class="demo-card-header">
+            <span class="status-dot" id="aiStatusDot"></span>
+            <span id="aiStatusTitle">AI CONNECTING</span>
+          </div>
+
+          <p id="aiStatusDescription">
+            Checking AI provider status.
+          </p>
+
+          <button
+            class="small-button"
+            id="toggleDemo"
+          >
+            Demo Controls
+          </button>
+        </div>
+
+        <div class="system-status">
+          <span class="status-dot online"></span>
+          <span>System Operational</span>
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+
+        <div class="mobile-menu" id="mobileMenu">
+          ☰
+        </div>
+
+        <div class="breadcrumb">
+          <span>ChurnShield</span>
+          <span>/</span>
+          <strong id="breadcrumbPage">
+            Dashboard
+          </strong>
+        </div>
+
+        <div class="topbar-actions">
+
+          <button
+            class="icon-button"
+            id="alertButton"
+            title="Alerts"
+          >
+            ♢
+            <span class="notification-badge" id="notificationBadge">0</span>
+          </button>
+
+          <div class="profile-menu-wrap">
+            <button
+              class="user-profile"
+              id="userProfileButton"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              title="Open profile menu"
+            >
+              <div class="avatar">SB</div>
+
+              <div class="user-info">
+                <strong>CS Manager</strong>
+                <span>Customer Success</span>
+              </div>
+
+              <span class="profile-chevron" aria-hidden="true">⌄</span>
+            </button>
+
+            <div
+              class="profile-menu"
+              id="profileMenu"
+              role="menu"
+              aria-hidden="true"
+            >
+              <div class="profile-menu-head">
+                <div class="profile-menu-avatar">SB</div>
+                <div>
+                  <strong>CS Manager</strong>
+                  <span>Customer Success</span>
+                </div>
+              </div>
+
+              <div class="profile-menu-divider"></div>
+
+              <button
+                type="button"
+                class="profile-menu-item"
+                data-profile-action="profile"
+                role="menuitem"
+              >
+                <span class="profile-menu-icon">◉</span>
+                <span>
+                  <strong>My Profile</strong>
+                  <small>Account overview</small>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="profile-menu-item"
+                data-profile-action="settings"
+                role="menuitem"
+              >
+                <span class="profile-menu-icon">⚙</span>
+                <span>
+                  <strong>Account Settings</strong>
+                  <small>Workspace preferences</small>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="profile-menu-item"
+                data-profile-action="alerts"
+                role="menuitem"
+              >
+                <span class="profile-menu-icon">♢</span>
+                <span>
+                  <strong>Notification Center</strong>
+                  <small>Review retention alerts</small>
+                </span>
+              </button>
+
+              <div class="profile-menu-divider"></div>
+
+              <button
+                type="button"
+                class="profile-menu-item profile-menu-item-muted"
+                data-profile-action="logout"
+                role="menuitem"
+              >
+                <span class="profile-menu-icon">↪</span>
+                <span>
+                  <strong>Sign Out</strong>
+                  <small>Return to secure login</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </header>
+
+      <!-- PAGE CONTAINER -->
+      <div class="page-container">
+
+        <!-- =================================================
+             DASHBOARD
+        ================================================== -->
+
+        <section
+          class="page active"
+          id="page-dashboard"
+        >
+
+          <div class="page-heading">
+
+            <div>
+              <div class="eyebrow">
+                CUSTOMER RETENTION COMMAND CENTER
+              </div>
+
+              <h1>
+                Stay ahead of churn.
+              </h1>
+
+              <p>
+                AI-powered intelligence for identifying,
+                understanding and recovering customers at risk.
+              </p>
+            </div>
+
+            <button
+              class="primary-button"
+              id="runScenarioButton"
+            >
+              <span>⚡</span>
+              Run Demo Scenario
+            </button>
+
+          </div>
+
+          <!-- KPI GRID -->
+
+          <div class="kpi-grid">
+
+            <div class="kpi-card revenue-card">
+
+              <div class="kpi-label">
+                REVENUE AT RISK
+              </div>
+
+              <div
+                class="kpi-value"
+                id="revenueAtRisk"
+              >
+                $0
+              </div>
+
+              <div class="kpi-meta danger">
+                <span>↑</span>
+                Estimated exposure
+              </div>
+
+            </div>
+
+            <div class="kpi-card">
+
+              <div class="kpi-label">
+                TOTAL CUSTOMERS
+              </div>
+
+              <div
+                class="kpi-value"
+                id="totalCustomers"
+              >
+                0
+              </div>
+
+              <div class="kpi-meta">
+                Active accounts
+              </div>
+
+            </div>
+
+            <div class="kpi-card">
+
+              <div class="kpi-label">
+                CRITICAL
+              </div>
+
+              <div
+                class="kpi-value danger-text"
+                id="criticalCustomers"
+              >
+                0
+              </div>
+
+              <div class="kpi-meta danger">
+                Immediate attention
+              </div>
+
+            </div>
+
+            <div class="kpi-card">
+
+              <div class="kpi-label">
+                AT RISK
+              </div>
+
+              <div
+                class="kpi-value warning-text"
+                id="atRiskCustomers"
+              >
+                0
+              </div>
+
+              <div class="kpi-meta warning">
+                Needs intervention
+              </div>
+
+            </div>
+
+            <div class="kpi-card">
+
+              <div class="kpi-label">
+                AVG HEALTH
+              </div>
+
+              <div
+                class="kpi-value"
+                id="averageHealth"
+              >
+                0
+              </div>
+
+              <div class="health-progress">
+                <span
+                  id="healthProgress"
+                  style="width:0%"
+                ></span>
+              </div>
+
+            </div>
+
+            <div class="kpi-card">
+
+              <div class="kpi-label">
+                RENEWALS ≤ 30 DAYS
+              </div>
+
+              <div
+                class="kpi-value"
+                id="upcomingRenewals"
+              >
+                0
+              </div>
+
+              <div class="kpi-meta">
+                Monitor closely
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- AI SIGNAL CENTER & SINCE YESTERDAY -->
+
+          <div class="dashboard-grid">
+
+            <div class="panel large-panel dark">
+
+              <div class="panel-header">
+                <div>
+                  <h2>AI Signal Center</h2>
+                  <p>AI-powered alerts on critical customer changes.</p>
+                </div>
+                <span class="panel-badge">
+                  ● LIVE
+                </span>
+              </div>
+
+              <div style="display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start;">
+                
+                <!-- 3D AI Core -->
+                <div class="ai-core-container">
+                  <div class="ai-core">
+                    <div class="ai-core-sphere"></div>
+                    <div class="ai-core-ring"></div>
+                    <div class="ai-core-ring"></div>
+                  </div>
+                </div>
+
+                <!-- Signal Cards -->
+                <div id="aiSignalsContainer" style="display: flex; flex-direction: column; gap: 12px;">
+                  <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(124,58,237,0.2); border-radius: 10px; padding: 14px;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                      <strong style="color: white; font-size: 12px;">Loading AI signals...</strong>
+                      <span style="background: #F43F5E; color: white; padding: 3px 6px; border-radius: 4px; font-size: 8px; font-weight: 700;">CRITICAL</span>
+                    </div>
+                    <p style="color: #CBD5E1; font-size: 10px; line-height: 1.5; margin-bottom: 10px;">
+                      Analyzing your customer portfolio for emerging churn risks...
+                    </p>
+                    <div style="display: flex; gap: 8px;">
+                      <button class="small-button" style="flex: 1; background: rgba(124,58,237,0.2); color: white;">View Detail</button>
+                      <button class="small-button" style="flex: 1; background: rgba(124,58,237,0.2); color: white;">Take Action</button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- SINCE YESTERDAY -->
+            <div class="panel dark">
+
+              <div class="panel-header">
+                <div>
+                  <h2>Since Yesterday</h2>
+                  <p>Portfolio changes in the last 24 hours.</p>
+                </div>
+              </div>
+
+              <div id="sinceYesterdayContainer" style="display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(124,58,237,0.1);">
+                  <span style="color: #CBD5E1; font-size: 10px;">High-risk customers added</span>
+                  <strong style="color: #F43F5E; font-size: 16px; font-family: Space Grotesk;">2</strong>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(124,58,237,0.1);">
+                  <span style="color: #CBD5E1; font-size: 10px;">Customers recovered</span>
+                  <strong style="color: #10B981; font-size: 16px; font-family: Space Grotesk;">3</strong>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(124,58,237,0.1);">
+                  <span style="color: #CBD5E1; font-size: 10px;">ARR exposure increase</span>
+                  <strong style="color: #F43F5E; font-size: 16px; font-family: Space Grotesk;">$240K</strong>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 0;">
+                  <span style="color: #CBD5E1; font-size: 10px;">New actions recommended</span>
+                  <strong style="color: #7C3AED; font-size: 16px; font-family: Space Grotesk;">5</strong>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- CHARTS -->
+
+          <div class="dashboard-grid">
+
+            <div class="panel large-panel">
+
+              <div class="panel-header">
+
+                <div>
+                  <h2>Customer Health Distribution</h2>
+                  <p>Current account health across your portfolio.</p>
+                </div>
+
+                <span class="panel-badge">
+                  LIVE
+                </span>
+
+              </div>
+
+              <div class="chart-container">
+                <canvas id="healthChart"></canvas>
+              </div>
+
+            </div>
+
+            <div class="panel">
+
+              <div class="panel-header">
+                <div>
+                  <h2>Risk Overview</h2>
+                  <p>Portfolio risk composition.</p>
+                </div>
+              </div>
+
+              <div class="risk-overview">
+
+                <div class="risk-stat">
+                  <span class="risk-dot critical"></span>
+                  <span>Critical</span>
+                  <strong id="riskCritical">0</strong>
+                </div>
+
+                <div class="risk-stat">
+                  <span class="risk-dot at-risk"></span>
+                  <span>At Risk</span>
+                  <strong id="riskAtRisk">0</strong>
+                </div>
+
+                <div class="risk-stat">
+                  <span class="risk-dot watch"></span>
+                  <span>Watch</span>
+                  <strong id="riskWatch">0</strong>
+                </div>
+
+                <div class="risk-stat">
+                  <span class="risk-dot healthy"></span>
+                  <span>Healthy</span>
+                  <strong id="riskHealthy">0</strong>
+                </div>
+
+              </div>
+
+              <div class="mini-insight">
+                <span class="insight-icon">✦</span>
+
+                <div>
+                  <strong>AI Signal</strong>
+
+                  <p id="dashboardInsight">
+                    Analyzing customer signals...
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- PRIORITY TABLE -->
+
+          <div class="panel">
+
+            <div class="panel-header">
+
+              <div>
+                <h2>Customers Needing Attention</h2>
+                <p>
+                  Highest-priority accounts based on risk,
+                  revenue and urgency.
+                </p>
+              </div>
+
+              <button
+                class="text-button"
+                data-page="customers"
+              >
+                View all →
+              </button>
+
+            </div>
+
+            <div class="table-wrapper">
+
+              <table>
+
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Risk</th>
+                    <th>Health</th>
+                    <th>ARR</th>
+                    <th>Renewal</th>
+                    <th>Signal</th>
+                    <th></th>
+                  </tr>
+                </thead>
+
+                <tbody id="priorityTable">
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             CUSTOMERS
+        ================================================== -->
+
+        <section
+          class="page"
+          id="page-customers"
+        >
+
+          <div class="page-heading">
+
+            <div>
+              <div class="eyebrow">
+                CUSTOMER INTELLIGENCE
+              </div>
+
+              <h1>Customers</h1>
+
+              <p>
+                Search, filter and prioritize every customer.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="panel">
+
+            <div class="customer-toolbar">
+
+              <div class="search-box">
+
+                <span>⌕</span>
+
+                <input
+                  id="customerSearch"
+                  type="text"
+                  placeholder="Search customers..."
+                />
+
+              </div>
+
+              <select id="riskFilter">
+                <option value="">All Risk Levels</option>
+                <option value="CRITICAL">Critical</option>
+                <option value="AT_RISK">At Risk</option>
+                <option value="WATCH">Watch</option>
+                <option value="HEALTHY">Healthy</option>
+              </select>
+
+              <select id="industryFilter">
+                <option value="">All Industries</option>
+              </select>
+
+              <select id="planFilter">
+                <option value="">All Plans</option>
+              </select>
+
+              <select id="customerSort">
+                <option value="risk">Highest Risk</option>
+                <option value="arr">Highest ARR</option>
+                <option value="health">Lowest Health</option>
+                <option value="decline">
+                  Largest Health Decline
+                </option>
+              </select>
+
+            </div>
+
+            <div class="customer-count">
+              Showing
+              <strong id="customerCount">0</strong>
+              customers
+            </div>
+
+            <div class="table-wrapper">
+
+              <table class="customer-table">
+
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Risk</th>
+                    <th>Health</th>
+                    <th>Trend</th>
+                    <th>ARR</th>
+                    <th>Renewal</th>
+                    <th>Sentiment</th>
+                    <th>Owner</th>
+                  </tr>
+                </thead>
+
+                <tbody id="customerTable">
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             CUSTOMER DETAIL
+        ================================================== -->
+
+        <section
+          class="page"
+          id="page-customer-detail"
+        >
+
+          <button
+            class="back-button"
+            id="backToCustomers"
+          >
+            ← Back to Customers
+          </button>
+
+          <div
+            id="customerDetailContent"
+            class="customer-detail"
+          >
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             PRIORITY
+        ================================================== -->
+
+        <section
+          class="page"
+          id="page-priority"
+        >
+
+          <div class="page-heading">
+
+            <div>
+              <div class="eyebrow">
+                ACTION QUEUE
+              </div>
+
+              <h1>Priority Actions</h1>
+
+              <p>
+                The customers your team should contact first.
+              </p>
+            </div>
+
+          </div>
+
+          <div
+            class="priority-list"
+            id="priorityList"
+          >
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             INSIGHTS
+        ================================================== -->
+
+        <section
+          class="page"
+          id="page-insights"
+        >
+
+          <div class="page-heading">
+
+            <div>
+              <div class="eyebrow">
+                PORTFOLIO INTELLIGENCE
+              </div>
+
+              <h1>Insights</h1>
+
+              <p>
+                Understand the patterns driving customer risk.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="insights-grid">
+
+            <div class="panel insight-highlight">
+
+              <div class="eyebrow">
+                AI EXECUTIVE SUMMARY
+              </div>
+
+              <h2 id="executiveSummary">
+                Analyzing your customer portfolio...
+              </h2>
+
+              <div class="ai-orb">
+                ✦
+              </div>
+
+            </div>
+
+            <div class="panel">
+
+              <div class="panel-header">
+                <div>
+                  <h2>Top Risk Drivers</h2>
+                  <p>
+                    Signals appearing most frequently.
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="factor-list"
+                id="factorList"
+              >
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="dashboard-grid">
+
+            <div class="panel large-panel">
+
+              <div class="panel-header">
+                <div>
+                  <h2>Revenue at Risk</h2>
+                  <p>
+                    Estimated exposure across the portfolio.
+                  </p>
+                </div>
+              </div>
+
+              <div class="chart-container">
+                <canvas id="revenueChart"></canvas>
+              </div>
+
+            </div>
+
+            <div class="panel">
+
+              <div class="panel-header">
+                <div>
+                  <h2>Health Momentum</h2>
+                  <p>
+                    Customers improving vs declining.
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="momentum-card"
+                id="momentumCard"
+              >
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             COPILOT
+        ================================================== -->
+
+        <section
+          class="page"
+          id="page-copilot"
+        >
+
+          <div class="page-heading">
+
+            <div>
+              <div class="eyebrow">
+                AI CUSTOMER SUCCESS COPILOT
+              </div>
+
+              <h1>
+                Ask your customer data anything.
+              </h1>
+
+              <p>
+                Get evidence-based answers using your actual
+                customer portfolio.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="copilot-layout">
+
+            <div class="panel copilot-panel">
+
+              <div class="copilot-header">
+
+                <div class="copilot-avatar">
+                  ✦
+                </div>
+
+                <div>
+                  <strong>ChurnShield Copilot</strong>
+                  <span>
+                    Customer Success Intelligence
+                  </span>
+                </div>
+
+                <span class="copilot-status" id="copilotStatus">
+                  CHECKING
+                </span>
+
+              </div>
+
+              <div
+                class="chat-messages"
+                id="chatMessages"
+              >
+
+                <div class="chat-message assistant">
+
+                  <div class="message-avatar">
+                    ✦
+                  </div>
+
+                  <div class="message-content">
+
+                    <strong>ChurnShield AI</strong>
+
+                    <p>
+                      Hey! I can analyze your customer
+                      portfolio, identify accounts at risk,
+                      explain why they're at risk and help
+                      you decide what to do next.
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="suggestion-row">
+
+                <button
+                  class="suggestion"
+                  data-question="Which customers should I contact first?"
+                >
+                  Who needs attention?
+                </button>
+
+                <button
+                  class="suggestion"
+                  data-question="Which high-value customers are at risk?"
+                >
+                  High-value risks
+                </button>
+
+                <button
+                  class="suggestion"
+                  data-question="Which customers had the biggest health decline?"
+                >
+                  Biggest declines
+                </button>
+
+                <button
+                  class="suggestion"
+                  data-question="How much revenue is currently at risk?"
+                >
+                  Revenue at risk
+                </button>
+
+              </div>
+
+              <div class="chat-input">
+
+                <input
+                  id="copilotInput"
+                  type="text"
+                  placeholder="Ask about your customers..."
+                />
+
+                <button
+                  id="copilotSend"
+                  class="primary-button"
+                >
+                  Send →
+                </button>
+
+              </div>
+
+            </div>
+
+            <div class="panel copilot-sidebar">
+
+              <div class="eyebrow">
+                QUICK COMMANDS
+              </div>
+
+              <h3>
+                Try asking
+              </h3>
+
+              <div class="command-list">
+
+                <button
+                  class="command-item"
+                  data-question="Who has the highest churn risk?"
+                >
+                  <span>⚡</span>
+                  Highest churn risk
+                </button>
+
+                <button
+                  class="command-item"
+                  data-question="Which accounts renew within 30 days?"
+                >
+                  <span>◷</span>
+                  Upcoming renewals
+                </button>
+
+                <button
+                  class="command-item"
+                  data-question="How much revenue is currently at risk?"
+                >
+                  <span>◈</span>
+                  Revenue exposure
+                </button>
+
+                <button
+                  class="command-item"
+                  data-question="Which customers are improving?"
+                >
+                  <span>↗</span>
+                  Customers improving
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             INTERVENTIONS
+        ================================================== -->
+
+        <section
+          class="page"
+          id="page-interventions"
+        >
+
+          <div class="page-heading">
+
+            <div>
+              <div class="eyebrow">
+                RETENTION OPERATIONS
+              </div>
+
+              <h1>Interventions</h1>
+
+              <p>
+                Track actions taken to recover customers.
+              </p>
+            </div>
+
+            <button
+              class="primary-button"
+              id="newInterventionButton"
+            >
+              + New Intervention
+            </button>
+
+          </div>
+
+          <div class="intervention-board">
+
+            <div class="intervention-column">
+
+              <div class="column-header">
+                <span>TO DO</span>
+                <span
+                  class="column-count"
+                  id="todoCount"
+                >0</span>
+              </div>
+
+              <div
+                class="intervention-cards"
+                id="todoInterventions"
+              >
+              </div>
+
+            </div>
+
+            <div class="intervention-column">
+
+              <div class="column-header">
+                <span>IN PROGRESS</span>
+                <span
+                  class="column-count"
+                  id="progressCount"
+                >0</span>
+              </div>
+
+              <div
+                class="intervention-cards"
+                id="progressInterventions"
+              >
+              </div>
+
+            </div>
+
+            <div class="intervention-column">
+
+              <div class="column-header">
+                <span>COMPLETED</span>
+                <span
+                  class="column-count"
+                  id="completedCount"
+                >0</span>
+              </div>
+
+              <div
+                class="intervention-cards"
+                id="completedInterventions"
+              >
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">WORKSPACE SETTINGS</div>
+              <h1>Retention workspace</h1>
+              <p>Monitor AI connectivity, workspace health, security, and live retention operations.</p>
+            </div>
+            <button class="primary-button" id="refreshSettingsButton" type="button">↻ Refresh Status</button>
+          </div>
+
+          <div class="settings-grid">
+            <section class="panel settings-card settings-ai-card">
+              <div class="settings-card-header">
+                <div><div class="eyebrow">AI CONFIGURATION</div><h2>Groq intelligence</h2></div>
+                <span class="settings-status-pill" id="settingsProviderBadge">CHECKING</span>
+              </div>
+              <div class="settings-metrics">
+                <div><span>Provider</span><strong id="settingsProvider">Checking…</strong></div>
+                <div><span>Mode</span><strong id="settingsMode">Checking…</strong></div>
+                <div><span>Active model</span><strong id="settingsModel">—</strong></div>
+                <div><span>Last successful call</span><strong id="settingsLastSuccess">—</strong></div>
+              </div>
+              <p id="settingsAiStatus" class="settings-status-copy">Checking secure AI connection…</p>
+              <p class="settings-note">API credentials are never sent to this browser.</p>
+            </section>
+
+            <section class="panel settings-card">
+              <div class="settings-card-header"><div><div class="eyebrow">WORKSPACE HEALTH</div><h2>Live system status</h2></div><span class="settings-status-pill healthy">OPERATIONAL</span></div>
+              <div class="settings-metrics">
+                <div><span>Customers</span><strong id="settingsCustomers">—</strong></div>
+                <div><span>Interventions</span><strong id="settingsInterventions">—</strong></div>
+                <div><span>Unread alerts</span><strong id="settingsAlerts">—</strong></div>
+                <div><span>Risk engine</span><strong>Active</strong></div>
+              </div>
+            </section>
+
+            <section class="panel settings-card">
+              <div class="settings-card-header"><div><div class="eyebrow">SECURITY</div><h2>API protection</h2></div><span class="settings-status-pill healthy">SECURE</span></div>
+              <div class="security-row"><span>Groq API key</span><strong>••••••••••••••••</strong></div>
+              <div class="security-row"><span>Key visibility</span><strong>Server-side only</strong></div>
+              <div class="security-row"><span>Browser exposure</span><strong>Blocked</strong></div>
+            </section>
+
+            <section class="panel settings-card settings-actions-card">
+              <div class="settings-card-header"><div><div class="eyebrow">QUICK CONTROLS</div><h2>Retention operations</h2></div></div>
+              <div class="settings-actions">
+                <button class="secondary-button" id="settingsOpenAlerts" type="button">◇ Open Alert Center</button>
+                <button class="secondary-button" id="settingsOpenCopilot" type="button">✦ Open AI Copilot</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- =====================================================
+       SCENARIO MODAL
+  ====================================================== -->
+
+  <div
+    class="modal-overlay"
+    id="scenarioModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="scenarioModalTitle"
+    aria-hidden="true"
+  >
+
+    <div class="modal" tabindex="-1">
+
+      <button
+        class="modal-close"
+        data-close-modal="scenarioModal"
+        aria-label="Close demo scenario"
+      >
+        ×
+      </button>
+
+      <div class="modal-icon">
+        ⚡
+      </div>
+
+      <div class="eyebrow">
+        DEMO SCENARIO
+      </div>
+
+      <h2 id="scenarioModalTitle">
+        Simulate a customer event
+      </h2>
+
+      <p>
+        Watch ChurnShield detect a change, update risk,
+        create an alert and recommend the next action.
+      </p>
+
+      <div class="scenario-grid">
+
+        <button
+          class="scenario-card"
+          data-scenario="usage-collapse"
+        >
+          <span>📉</span>
+          <strong>Usage Collapse</strong>
+          <small>
+            Product engagement suddenly drops.
+          </small>
+        </button>
+
+        <button
+          class="scenario-card"
+          data-scenario="support-crisis"
+        >
+          <span>⚠</span>
+          <strong>Support Crisis</strong>
+          <small>
+            Multiple issues become unresolved.
+          </small>
+        </button>
+
+        <button
+          class="scenario-card"
+          data-scenario="renewal-risk"
+        >
+          <span>◷</span>
+          <strong>Renewal Risk</strong>
+          <small>
+            Renewal approaches while health declines.
+          </small>
+        </button>
+
+        <button
+          class="scenario-card"
+          data-scenario="healthy-recovery"
+        >
+          <span>↗</span>
+          <strong>Healthy Recovery</strong>
+          <small>
+            An intervention successfully improves health.
+          </small>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =====================================================
+       ALERT PANEL
+  ====================================================== -->
+
+  <div
+    class="alert-panel"
+    id="alertPanel"
+  >
+
+    <div class="alert-panel-header">
+
+      <div>
+        <div class="eyebrow">
+          SIGNAL CENTER
+        </div>
+
+        <h3>
+          Alerts
+        </h3>
+      </div>
+
+      <button
+        class="modal-close"
+        id="closeAlerts"
+      >
+        ×
+      </button>
+
+    </div>
+
+    <div class="alert-panel-actions">
+      <button class="text-button" id="markAllAlertsRead" type="button">Mark all as read</button>
+    </div>
+
+    <div class="alert-list" id="alertList">
+      <div class="alert-empty">Loading live signals…</div>
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       MY PROFILE MODAL
+  ====================================================== -->
+
+  <div
+    class="modal-overlay"
+    id="profileModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="profileModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal profile-modal" tabindex="-1">
+      <button
+        class="modal-close"
+        data-close-modal="profileModal"
+        type="button"
+        aria-label="Close profile"
+      >
+        ×
+      </button>
+
+      <div class="profile-modal-hero">
+        <div class="profile-modal-avatar" id="profileModalAvatar">SB</div>
+        <div>
+          <div class="eyebrow">MY PROFILE</div>
+          <h2 id="profileModalTitle">CS Manager</h2>
+          <p id="profileModalRole">Customer Success</p>
+        </div>
+      </div>
+
+      <div class="profile-account-status">
+        <span class="status-dot online"></span>
+        <span>Active ChurnShield session</span>
+      </div>
+
+      <div class="profile-detail-grid">
+        <div class="profile-detail">
+          <span>Name</span>
+          <strong id="profileNameValue">CS Manager</strong>
+        </div>
+        <div class="profile-detail">
+          <span>Email</span>
+          <strong id="profileEmailValue">Not connected</strong>
+        </div>
+        <div class="profile-detail">
+          <span>Role</span>
+          <strong id="profileRoleValue">Customer Success</strong>
+        </div>
+        <div class="profile-detail">
+          <span>Workspace</span>
+          <strong id="profileWorkspaceValue">ChurnShield</strong>
+        </div>
+        <div class="profile-detail">
+          <span>Sign-in method</span>
+          <strong id="profileProviderValue">Session</strong>
+        </div>
+        <div class="profile-detail">
+          <span>Account status</span>
+          <strong class="profile-access-good">Active</strong>
+        </div>
+      </div>
+
+      <div class="profile-modal-actions">
+        <button
+          class="secondary-button"
+          id="profileSettingsButton"
+          type="button"
+        >
+          Account Settings
+        </button>
+
+        <button
+          class="primary-button"
+          id="profileLogoutButton"
+          type="button"
+        >
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div
+    class="toast"
+    id="toast"
+  >
+    <span id="toastIcon">✓</span>
+    <span id="toastMessage">
+      Done
+    </span>
+  </div>
+
+  <script src="./app.js"></script>
+
+</body>
+</html>
