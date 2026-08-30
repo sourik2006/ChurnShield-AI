@@ -2496,6 +2496,29 @@ async function generateOutreach(
 
 function setupCopilot() {
 
+  const copilotInput =
+  document.getElementById("copilotInput");
+
+if (copilotInput) {
+  copilotInput.disabled = false;
+  copilotInput.readOnly = false;
+
+  copilotInput.addEventListener(
+    "pointerdown",
+    event => {
+      event.stopPropagation();
+    }
+  );
+
+  copilotInput.addEventListener(
+    "click",
+    event => {
+      event.stopPropagation();
+      copilotInput.focus();
+    }
+  );
+}
+
   document
     .getElementById(
       "copilotSend"

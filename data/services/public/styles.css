@@ -4666,3 +4666,35 @@ body.login-active {
     width: 100% !important;
   }
 }
+
+/* ============================================================
+   COPILOT INPUT - FORCE INTERACTION
+============================================================ */
+
+.copilot-panel {
+  position: relative !important;
+  isolation: isolate !important;
+}
+
+.chat-input {
+  position: relative !important;
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+}
+
+#copilotInput {
+  position: relative !important;
+  z-index: 10000 !important;
+  pointer-events: auto !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  cursor: text !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+#copilotSend {
+  position: relative !important;
+  z-index: 10000 !important;
+  pointer-events: auto !important;
+}
