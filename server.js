@@ -56,16 +56,31 @@ const aiRuntime = {
    MIDDLEWARE
 ============================================================ */
 
-const FRONTEND_URL = String(
+const FRONTEND_URLS = String(
   process.env.FRONTEND_URL ||
     "http://localhost:3000"
 )
-  .trim()
-  .replace(/\/$/, "");
+  .split(",")
+  .map(url =>
+    url.trim().replace(/\/+$/, "")
+  )
+  .filter(Boolean);
 
 app.use(
   cors({
-    origin: FRONTEND_URL,
+    origin(origin, callback) {
+      if (!origin) {
+        return callback(null, true);
+      }
+
+      if (FRONTEND_URLS.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(
+        new Error("CORS origin not allowed")
+      );
+    },
     credentials: true
   })
 );
