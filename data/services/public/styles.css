@@ -4668,284 +4668,230 @@ body.login-active {
 }
 
 /* ============================================================
-   COPILOT INPUT - FORCE INTERACTION
+   FINAL INTERACTION + RESPONSIVE SYSTEM
+   Consolidated override section
 ============================================================ */
 
-.copilot-panel {
-  position: relative !important;
-  isolation: isolate !important;
+/* Decorative elements must never become invisible click blockers. */
+.ai-core-container,
+.ai-core,
+.ai-core-sphere,
+.ai-core-ring,
+.cs-ai-signal::before,
+.cs-ai-signal::after,
+.panel::before,
+.panel::after,
+.card::before,
+.card::after,
+.kpi-card::before,
+.kpi-card::after {
+  pointer-events: none !important;
 }
 
-.chat-input {
-  position: relative !important;
-  z-index: 9999 !important;
+/* Consistent, real controls. */
+button,
+input,
+select,
+textarea,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ai-signal-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+#aiSignalsContainer,
+.cs-ai-signal,
+.cs-ai-signal-actions {
+  min-width: 0;
+}
+
+.cs-ai-signal-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+}
+
+.cs-ai-signal-actions button {
+  position: relative;
+  z-index: 3;
   pointer-events: auto !important;
+  touch-action: manipulation;
 }
 
-#copilotInput {
-  position: relative !important;
-  z-index: 10000 !important;
-  pointer-events: auto !important;
-  user-select: text !important;
-  -webkit-user-select: text !important;
-  cursor: text !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
+.chat-input,
+#copilotInput,
 #copilotSend {
   position: relative !important;
-  z-index: 10000 !important;
+  z-index: 20 !important;
   pointer-events: auto !important;
+  touch-action: manipulation;
 }
 
-/* ============================================================
-   COPILOT INPUT - FORCE INTERACTION
-============================================================ */
-
-.copilot-panel {
-  position: relative !important;
-  isolation: isolate !important;
-}
-
-.chat-input {
-  position: relative !important;
-  z-index: 9999 !important;
-  pointer-events: auto !important;
-}
-
-#copilotInput {
-  position: relative !important;
-  z-index: 10000 !important;
-  pointer-events: auto !important;
-  user-select: text !important;
-  -webkit-user-select: text !important;
-  cursor: text !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
-#copilotSend {
-  position: relative !important;
-  z-index: 10000 !important;
-  pointer-events: auto !important;
-}
-
-/* ============================================================
-   FINAL RESPONSIVE LAYOUT
-   Desktop  : 1200px+
-   Laptop   : 900px - 1199px
-   Tablet   : 600px - 899px
-   Mobile   : <600px
-============================================================ */
-
-/* ---------- LARGE DESKTOP ---------- */
-
+/* Desktop */
 @media (min-width: 1200px) {
-  .page-container {
-    padding: 32px;
-  }
+  .page-container { padding: 32px; }
+  .dashboard-grid { grid-template-columns: 2fr 1fr; }
+  .ai-signal-layout { grid-template-columns: 200px minmax(0, 1fr); }
+}
 
-  .copilot-layout {
-    grid-template-columns: minmax(0, 1fr) 300px;
+/* Laptop / tablet */
+@media (max-width: 1199px) {
+  .page-container { padding: 24px; }
+  .page-heading { gap: 18px; }
+  .ai-signal-layout {
+    grid-template-columns: 160px minmax(0, 1fr);
     gap: 18px;
   }
-}
-
-
-/* ---------- LAPTOP ---------- */
-
-@media (max-width: 1199px) and (min-width: 900px) {
-  .sidebar {
-    width: 220px !important;
-  }
-
-  .main-content {
-    margin-left: 220px !important;
-    width: calc(100% - 220px) !important;
-  }
-
-  .page-container {
-    padding: 24px !important;
-  }
-
-  .copilot-layout {
-    grid-template-columns: minmax(0, 1fr) 270px !important;
-    gap: 14px !important;
-  }
-
-  .topbar {
-    padding: 0 20px !important;
-  }
-
-  .page-heading {
-    gap: 16px;
-  }
-
-  .page-heading h1 {
-    font-size: 28px;
-  }
-
-  .kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  .ai-core-container {
+    width: 160px !important;
+    height: 160px !important;
   }
 }
 
-
-/* ---------- TABLET ---------- */
-
-@media (max-width: 899px) and (min-width: 600px) {
-  .sidebar {
-    position: absolute !important;
-    left: -100% !important;
-    width: 260px !important;
-    z-index: 5000 !important;
-  }
-
-  .sidebar.open {
-    left: 0 !important;
-  }
-
-  .mobile-menu {
-    display: block !important;
-  }
-
-  .main-content {
-    margin-left: 0 !important;
-    width: 100% !important;
-  }
-
-  .topbar {
-    padding: 0 16px !important;
-  }
-
-  .page-container {
-    padding: 20px !important;
-  }
-
-  .page-heading {
-    flex-direction: column;
-    align-items: flex-start !important;
-  }
-
-  .page-heading > * {
+@media (max-width: 899px) {
+  html,
+  body {
+    width: 100%;
     max-width: 100%;
+    overflow-x: hidden !important;
   }
 
-  .page-heading .primary-button {
-    width: auto;
-    align-self: flex-start;
+  .app-shell,
+  .main-content,
+  .page-container,
+  .page,
+  .panel,
+  .card {
+    min-width: 0 !important;
+    max-width: 100% !important;
   }
 
-  .copilot-layout {
-    grid-template-columns: 1fr !important;
-  }
-
-  .copilot-sidebar {
-    order: 2;
-  }
-
-  .kpi-grid,
-  .metric-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .topbar-actions {
-    gap: 8px !important;
-  }
-
-  .user-info {
-    display: none;
-  }
-}
-
-
-/* ---------- MOBILE ---------- */
-
-@media (max-width: 599px) {
-  .sidebar {
-    position: fixed !important;
-    left: -100% !important;
-    width: min(280px, 86vw) !important;
-    z-index: 5000 !important;
-  }
-
-  .sidebar.open {
-    left: 0 !important;
-  }
-
-  .mobile-menu {
-    display: block !important;
-  }
-
-  .main-content {
-    margin-left: 0 !important;
-    width: 100% !important;
-  }
-
-  .topbar {
-    height: 60px !important;
-    padding: 0 12px !important;
-  }
-
-  .breadcrumb {
-    font-size: 11px;
-  }
-
-  .topbar-actions {
-    gap: 6px !important;
-  }
-
-  .user-info {
-    display: none !important;
-  }
-
-  .user-profile {
-    padding: 6px !important;
-  }
-
-  .page-container {
-    padding: 14px !important;
-  }
+  .main-content { margin-left: 0 !important; width: 100% !important; }
+  .page-container { padding: 20px !important; }
 
   .page-heading {
     flex-direction: column !important;
     align-items: stretch !important;
-    gap: 12px !important;
+    gap: 14px !important;
   }
 
-  .page-heading h1 {
-    font-size: 24px !important;
-    line-height: 1.15;
+  .page-heading > * { max-width: 100%; min-width: 0; }
+  .page-heading .primary-button,
+  .page-heading .secondary-button {
+    width: 100% !important;
   }
 
-  .page-heading p {
-    font-size: 12px;
+  .ai-signal-layout {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
   }
 
-  /* Stack the major grids */
+  .ai-core-container {
+    width: min(150px, 42vw) !important;
+    height: min(150px, 42vw) !important;
+    margin: 0 auto !important;
+    pointer-events: none !important;
+  }
+
+  .large-panel {
+    overflow: hidden !important;
+  }
+
   .kpi-grid,
   .metric-grid,
   .copilot-layout,
   .settings-grid,
   .summary-cards,
   .insights-grid,
-  .customer-hero {
+  .customer-hero,
+  .detail-grid,
+  .intervention-board {
     grid-template-columns: 1fr !important;
   }
 
-  /* Buttons */
-  .primary-button,
-  .secondary-button {
-    min-height: 42px;
+  /* Never let card hover/3D transforms shift tap targets on touch devices. */
+  .kpi-card,
+  .panel,
+  .card,
+  .cs-ai-signal,
+  .cs-intervention-card,
+  button {
+    transform: none !important;
   }
 
-  .page-heading .primary-button,
-  .page-heading .secondary-button {
+  button,
+  input,
+  select,
+  textarea,
+  a {
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+  }
+
+  .cs-ai-signal-actions {
     width: 100% !important;
+    flex-direction: column !important;
   }
 
-  /* Copilot */
+  .cs-ai-signal-actions button {
+    width: 100% !important;
+    min-height: 44px !important;
+  }
+
+  .panel-header,
+  .settings-card-header,
+  .ai-panel-header {
+    min-width: 0;
+  }
+
+  .panel-header > * {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .topbar {
+    height: 60px !important;
+    padding: 0 12px !important;
+  }
+
+  .page-container { padding: 14px !important; }
+
+  .page-heading h1 {
+    font-size: 24px !important;
+    line-height: 1.15;
+  }
+
+  .panel { padding: 16px !important; }
+
+  .ai-core-container {
+    width: 120px !important;
+    height: 120px !important;
+  }
+
+  .cs-ai-signal {
+    width: 100% !important;
+    padding: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  .cs-ai-signal-head {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+
+  .cs-signal-metrics {
+    grid-template-columns: 1fr !important;
+  }
+
   .chat-input {
     flex-direction: column !important;
     gap: 8px !important;
@@ -4955,247 +4901,26 @@ body.login-active {
   #copilotInput,
   #copilotSend {
     width: 100% !important;
-    min-height: 42px !important;
+    min-height: 44px !important;
   }
 
-  /* Cards */
-  .panel {
-    padding: 16px !important;
-  }
-
-  /* Prevent long content from creating horizontal scrolling */
-  .page-container,
-  .panel,
-  .card {
-    max-width: 100%;
-    min-width: 0;
-  }
-
-  img,
-  svg,
-  canvas {
-    max-width: 100%;
-  }
-
-  /* Modals */
   .modal-overlay {
     padding: 12px !important;
   }
 
-  .modal {
+  .modal,
+  .cs-outreach-modal {
     width: min(100%, 520px) !important;
     max-height: calc(100vh - 24px) !important;
     overflow-y: auto !important;
   }
 
-  /* Profile / alert panels */
   .profile-menu {
-    right: 0 !important;
     width: min(290px, calc(100vw - 24px)) !important;
   }
 
   .alert-panel {
     width: calc(100vw - 24px) !important;
     right: 12px !important;
-  }
-}
-
-/* ============================================================
-   FINAL AI SIGNAL CENTER MOBILE FIX
-============================================================ */
-
-#aiSignalsContainer {
-  min-width: 0 !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-/* Fix the dashboard's inline 3D-core + signal-card grid */
-@media (max-width: 899px) {
-
-  .large-panel {
-    min-width: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-  }
-
-  .large-panel > div[style*="grid-template-columns"] {
-    grid-template-columns: 1fr !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    gap: 18px !important;
-  }
-
-  .ai-core-container {
-    width: min(180px, 70vw) !important;
-    height: min(180px, 70vw) !important;
-    margin: 0 auto !important;
-  }
-
-  .ai-core-sphere {
-    width: 100% !important;
-    height: 100% !important;
-  }
-
-  .cs-ai-signal {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  .cs-ai-signal-head {
-    flex-wrap: wrap !important;
-  }
-
-  .cs-signal-metrics {
-    grid-template-columns: 1fr !important;
-  }
-
-  .cs-signal-metrics > div {
-    min-width: 0 !important;
-  }
-
-  .cs-signal-drivers {
-    overflow-wrap: anywhere !important;
-    word-break: break-word !important;
-  }
-
-  .cs-ai-signal-actions {
-    flex-direction: column !important;
-    width: 100% !important;
-  }
-
-  .cs-ai-signal-actions .small-button {
-    width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-  }
-}
-
-/* Smaller phones */
-@media (max-width: 599px) {
-
-  .page-container {
-    padding: 14px !important;
-    overflow-x: hidden !important;
-  }
-
-  .large-panel {
-    padding: 16px !important;
-  }
-
-  .ai-core-container {
-    width: min(150px, 55vw) !important;
-    height: min(150px, 55vw) !important;
-  }
-
-  .cs-ai-signal {
-    padding: 14px !important;
-    border-radius: 14px !important;
-  }
-
-  .cs-ai-signal h3 {
-    font-size: 16px !important;
-  }
-
-  .cs-signal-metrics strong {
-    font-size: 18px !important;
-  }
-
-  .cs-ai-signal-actions {
-    gap: 8px !important;
-  }
-
-  .cs-ai-signal-actions .small-button {
-    min-height: 42px !important;
-    padding: 10px 12px !important;
-    font-size: 11px !important;
-  }
-}
-/* ============================================================
-   MOBILE TAP / BUTTON HIT-AREA FIX
-============================================================ */
-
-/* The decorative 3D core must NEVER capture taps */
-.ai-core-container,
-.ai-core,
-.ai-core-sphere,
-.ai-core-ring {
-  pointer-events: none !important;
-}
-
-/* Keep actual signal content above decorative graphics */
-#aiSignalsContainer,
-.cs-ai-signal {
-  position: relative !important;
-  z-index: 20 !important;
-  pointer-events: auto !important;
-}
-
-/* Force every real button to receive taps */
-.cs-ai-signal button,
-.cs-ai-signal-actions,
-.cs-ai-signal-actions button {
-  position: relative !important;
-  z-index: 50 !important;
-  pointer-events: auto !important;
-  touch-action: manipulation !important;
-}
-
-/* Mobile: don't let the 3D core and signal cards share a row */
-@media (max-width: 899px) {
-
-  .large-panel > div[style*="grid-template-columns"] {
-    grid-template-columns: 1fr !important;
-    gap: 20px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  .ai-core-container {
-    width: 150px !important;
-    height: 150px !important;
-    margin: 0 auto !important;
-  }
-
-  #aiSignalsContainer {
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  .cs-ai-signal-actions {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-  }
-
-  .cs-ai-signal-actions button {
-    width: 100% !important;
-    min-height: 44px !important;
-  }
-}
-
-/* Small phones */
-@media (max-width: 599px) {
-
-  .ai-core-container {
-    width: 125px !important;
-    height: 125px !important;
-  }
-
-  .large-panel {
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow: hidden !important;
-  }
-
-  .cs-ai-signal {
-    width: 100% !important;
-    max-width: 100% !important;
   }
 }
