@@ -4730,3 +4730,272 @@ body.login-active {
   z-index: 10000 !important;
   pointer-events: auto !important;
 }
+
+/* ============================================================
+   FINAL RESPONSIVE LAYOUT
+   Desktop  : 1200px+
+   Laptop   : 900px - 1199px
+   Tablet   : 600px - 899px
+   Mobile   : <600px
+============================================================ */
+
+/* ---------- LARGE DESKTOP ---------- */
+
+@media (min-width: 1200px) {
+  .page-container {
+    padding: 32px;
+  }
+
+  .copilot-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 18px;
+  }
+}
+
+
+/* ---------- LAPTOP ---------- */
+
+@media (max-width: 1199px) and (min-width: 900px) {
+  .sidebar {
+    width: 220px !important;
+  }
+
+  .main-content {
+    margin-left: 220px !important;
+    width: calc(100% - 220px) !important;
+  }
+
+  .page-container {
+    padding: 24px !important;
+  }
+
+  .copilot-layout {
+    grid-template-columns: minmax(0, 1fr) 270px !important;
+    gap: 14px !important;
+  }
+
+  .topbar {
+    padding: 0 20px !important;
+  }
+
+  .page-heading {
+    gap: 16px;
+  }
+
+  .page-heading h1 {
+    font-size: 28px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 899px) and (min-width: 600px) {
+  .sidebar {
+    position: absolute !important;
+    left: -100% !important;
+    width: 260px !important;
+    z-index: 5000 !important;
+  }
+
+  .sidebar.open {
+    left: 0 !important;
+  }
+
+  .mobile-menu {
+    display: block !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .topbar {
+    padding: 0 16px !important;
+  }
+
+  .page-container {
+    padding: 20px !important;
+  }
+
+  .page-heading {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+
+  .page-heading > * {
+    max-width: 100%;
+  }
+
+  .page-heading .primary-button {
+    width: auto;
+    align-self: flex-start;
+  }
+
+  .copilot-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .copilot-sidebar {
+    order: 2;
+  }
+
+  .kpi-grid,
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .topbar-actions {
+    gap: 8px !important;
+  }
+
+  .user-info {
+    display: none;
+  }
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 599px) {
+  .sidebar {
+    position: fixed !important;
+    left: -100% !important;
+    width: min(280px, 86vw) !important;
+    z-index: 5000 !important;
+  }
+
+  .sidebar.open {
+    left: 0 !important;
+  }
+
+  .mobile-menu {
+    display: block !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .topbar {
+    height: 60px !important;
+    padding: 0 12px !important;
+  }
+
+  .breadcrumb {
+    font-size: 11px;
+  }
+
+  .topbar-actions {
+    gap: 6px !important;
+  }
+
+  .user-info {
+    display: none !important;
+  }
+
+  .user-profile {
+    padding: 6px !important;
+  }
+
+  .page-container {
+    padding: 14px !important;
+  }
+
+  .page-heading {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .page-heading h1 {
+    font-size: 24px !important;
+    line-height: 1.15;
+  }
+
+  .page-heading p {
+    font-size: 12px;
+  }
+
+  /* Stack the major grids */
+  .kpi-grid,
+  .metric-grid,
+  .copilot-layout,
+  .settings-grid,
+  .summary-cards,
+  .insights-grid,
+  .customer-hero {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Buttons */
+  .primary-button,
+  .secondary-button {
+    min-height: 42px;
+  }
+
+  .page-heading .primary-button,
+  .page-heading .secondary-button {
+    width: 100% !important;
+  }
+
+  /* Copilot */
+  .chat-input {
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 12px !important;
+  }
+
+  #copilotInput,
+  #copilotSend {
+    width: 100% !important;
+    min-height: 42px !important;
+  }
+
+  /* Cards */
+  .panel {
+    padding: 16px !important;
+  }
+
+  /* Prevent long content from creating horizontal scrolling */
+  .page-container,
+  .panel,
+  .card {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  img,
+  svg,
+  canvas {
+    max-width: 100%;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    padding: 12px !important;
+  }
+
+  .modal {
+    width: min(100%, 520px) !important;
+    max-height: calc(100vh - 24px) !important;
+    overflow-y: auto !important;
+  }
+
+  /* Profile / alert panels */
+  .profile-menu {
+    right: 0 !important;
+    width: min(290px, calc(100vw - 24px)) !important;
+  }
+
+  .alert-panel {
+    width: calc(100vw - 24px) !important;
+    right: 12px !important;
+  }
+}
