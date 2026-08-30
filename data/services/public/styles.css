@@ -4999,3 +4999,121 @@ body.login-active {
     right: 12px !important;
   }
 }
+
+/* ============================================================
+   FINAL AI SIGNAL CENTER MOBILE FIX
+============================================================ */
+
+#aiSignalsContainer {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Fix the dashboard's inline 3D-core + signal-card grid */
+@media (max-width: 899px) {
+
+  .large-panel {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .large-panel > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    gap: 18px !important;
+  }
+
+  .ai-core-container {
+    width: min(180px, 70vw) !important;
+    height: min(180px, 70vw) !important;
+    margin: 0 auto !important;
+  }
+
+  .ai-core-sphere {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .cs-ai-signal {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .cs-ai-signal-head {
+    flex-wrap: wrap !important;
+  }
+
+  .cs-signal-metrics {
+    grid-template-columns: 1fr !important;
+  }
+
+  .cs-signal-metrics > div {
+    min-width: 0 !important;
+  }
+
+  .cs-signal-drivers {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  .cs-ai-signal-actions {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  .cs-ai-signal-actions .small-button {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Smaller phones */
+@media (max-width: 599px) {
+
+  .page-container {
+    padding: 14px !important;
+    overflow-x: hidden !important;
+  }
+
+  .large-panel {
+    padding: 16px !important;
+  }
+
+  .ai-core-container {
+    width: min(150px, 55vw) !important;
+    height: min(150px, 55vw) !important;
+  }
+
+  .cs-ai-signal {
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
+
+  .cs-ai-signal h3 {
+    font-size: 16px !important;
+  }
+
+  .cs-signal-metrics strong {
+    font-size: 18px !important;
+  }
+
+  .cs-ai-signal-actions {
+    gap: 8px !important;
+  }
+
+  .cs-ai-signal-actions .small-button {
+    min-height: 42px !important;
+    padding: 10px 12px !important;
+    font-size: 11px !important;
+  }
+}
