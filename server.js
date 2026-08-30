@@ -56,7 +56,19 @@ const aiRuntime = {
    MIDDLEWARE
 ============================================================ */
 
-app.use(cors());
+const FRONTEND_URL = String(
+  process.env.FRONTEND_URL ||
+    "http://localhost:3000"
+)
+  .trim()
+  .replace(/\/$/, "");
+
+app.use(
+  cors({
+    origin: FRONTEND_URL,
+    credentials: true
+  })
+);
 
 app.use(
   express.json({
@@ -1132,18 +1144,44 @@ function getAuthUser(req) {
 }
 
 function setAuthCookie(res, token) {
+  const isProduction =
+    String(
+      process.env.APP_BASE_URL || ""
+    )
+      .trim()
+      .startsWith("https://");
+
   res.setHeader(
     "Set-Cookie",
     `${AUTH_COOKIE}=${encodeURIComponent(
       token
-    )}; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400`
+    )}; Path=/; HttpOnly; SameSite=${
+      isProduction ? "None" : "Lax"
+    }; Max-Age=86400${
+      isProduction
+        ? "; Secure"
+        : ""
+    }`
   );
 }
 
 function clearAuthCookie(res) {
+  const isProduction =
+    String(
+      process.env.APP_BASE_URL || ""
+    )
+      .trim()
+      .startsWith("https://");
+
   res.setHeader(
     "Set-Cookie",
-    `${AUTH_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`
+    `${AUTH_COOKIE}=; Path=/; HttpOnly; SameSite=${
+      isProduction ? "None" : "Lax"
+    }; Max-Age=0${
+      isProduction
+        ? "; Secure"
+        : ""
+    }`
   );
 }
 
@@ -1530,6 +1568,15 @@ app.get(
   (req, res) => {
 
     res.json({
+      backend:
+        "Render/Express",
+      frontendUrl:
+        FRONTEND_URL,
+      googleConfigured:
+        Boolean(
+          GOOGLE_CLIENT_ID &&
+          GOOGLE_CLIENT_SECRET
+        ),
       status: "ok",
 
       product:

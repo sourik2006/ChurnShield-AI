@@ -16,16 +16,45 @@ const state = {
 };
 
 /* ============================================================
+   API CONFIGURATION
+   Local: same-origin when the value is blank.
+   Production: set the Render API URL here.
+============================================================ */
+
+const CHURNSHIELD_API_BASE =
+  String(
+    window.CHURNSHIELD_API_BASE ||
+      ""
+  )
+    .trim()
+    .replace(/\/$/, "");
+
+function buildApiUrl(url) {
+  if (
+    !CHURNSHIELD_API_BASE ||
+    /^https?:\/\//i.test(url)
+  ) {
+    return url;
+  }
+
+  return `${CHURNSHIELD_API_BASE}${url.startsWith("/") ? url : `/${url}`}`;
+}
+
+/* ============================================================
    API
 ============================================================ */
 
 async function api(url, options = {}) {
-  const response = await fetch(url, {
-    headers: {
-      "Content-Type": "application/json"
-    },
-    ...options
-  });
+  const response = await fetch(
+    buildApiUrl(url),
+    {
+      headers: {
+        "Content-Type": "application/json"
+      },
+      credentials: "include",
+      ...options
+    }
+  );
 
   if (!response.ok) {
     let message = "Request failed";
@@ -703,7 +732,7 @@ function setupAuthentication() {
       setLoginError("");
 
       window.location.href =
-        "/auth/google";
+        buildApiUrl("/auth/google");
     }
   );
 
