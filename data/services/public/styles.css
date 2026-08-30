@@ -5117,3 +5117,85 @@ body.login-active {
     font-size: 11px !important;
   }
 }
+/* ============================================================
+   MOBILE TAP / BUTTON HIT-AREA FIX
+============================================================ */
+
+/* The decorative 3D core must NEVER capture taps */
+.ai-core-container,
+.ai-core,
+.ai-core-sphere,
+.ai-core-ring {
+  pointer-events: none !important;
+}
+
+/* Keep actual signal content above decorative graphics */
+#aiSignalsContainer,
+.cs-ai-signal {
+  position: relative !important;
+  z-index: 20 !important;
+  pointer-events: auto !important;
+}
+
+/* Force every real button to receive taps */
+.cs-ai-signal button,
+.cs-ai-signal-actions,
+.cs-ai-signal-actions button {
+  position: relative !important;
+  z-index: 50 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+}
+
+/* Mobile: don't let the 3D core and signal cards share a row */
+@media (max-width: 899px) {
+
+  .large-panel > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .ai-core-container {
+    width: 150px !important;
+    height: 150px !important;
+    margin: 0 auto !important;
+  }
+
+  #aiSignalsContainer {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .cs-ai-signal-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .cs-ai-signal-actions button {
+    width: 100% !important;
+    min-height: 44px !important;
+  }
+}
+
+/* Small phones */
+@media (max-width: 599px) {
+
+  .ai-core-container {
+    width: 125px !important;
+    height: 125px !important;
+  }
+
+  .large-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .cs-ai-signal {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
